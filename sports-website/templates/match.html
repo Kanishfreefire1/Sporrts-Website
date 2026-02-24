@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Match Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<section class="content">
+
+    <h2>{{ match.home }} vs {{ match.away }}</h2>
+
+    <div class="card">
+        <p class="live">{{ match.score }}</p>
+        <p>Possession: {{ match.possession }}</p>
+        <p>Shots: {{ match.shots }}</p>
+        <p>Status: {{ match.status }}</p>
+    </div>
+
+</section>
+
+</body>
+</html>

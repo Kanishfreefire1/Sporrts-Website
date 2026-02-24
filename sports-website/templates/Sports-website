@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sports Live</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2 class="logo">SPORTS</h2>
+
+        <ul>
+            <li class="menu-item">⚽ Football
+                <ul class="submenu">
+                    <li><a href="/league/premier-league">Premier League</a></li>
+                    <li><a href="/league/laliga">La Liga</a></li>
+                    <li><a href="/league/seriea">Serie A</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">🏏 Cricket
+                <ul class="submenu">
+                    <li><a href="/league/ipl">IPL</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item">🏀 Basketball
+                <ul class="submenu">
+                    <li><a href="/league/nba">NBA</a></li>
+                </ul>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <nav>
+                <a href="/">Home</a>
+                <a href="/fixtures">Fixtures</a>
+                <a href="/scores">Scores</a>
+                <a href="/teams">Teams</a>
+                <a href="/news">News</a>
+                <a href="/standings">Standings</a>
+                <a href="/live-data">Live</a>
+            </nav>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search matches...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-overlay">
+                <h1>Live Sports Center</h1>
+                <p>Real-time scores and matches</p>
+            </div>
+        </section>
+
+        <!-- CAROUSEL -->
+        <section class="featured">
+            <div class="carousel">
+                <div class="slide active">🔥 Champions League Night</div>
+                <div class="slide">⚽ Derby Weekend</div>
+                <div class="slide">🏆 Title Race Heating Up</div>
+            </div>
+        </section>
+
+        <!-- CONTENT -->
+        <section class="content">
+
+            <h2>Live Matches</h2>
+
+            {% if not matches %}
+            <div class="no-matches">No matches available ⚽</div>
+            {% endif %}
+
+            <div class="cards">
+
+                {% for match in matches %}
+                <div class="card">
+
+                    <a href="/match/{{ match.home|replace(' ', '-') }}/{{ match.away|replace(' ', '-') }}">
+
+                        <h3>{{ match.home }} vs {{ match.away }}</h3>
+
+                        <p class="live">{{ match.score }}</p>
+
+                        <small>{{ match.league }}</small>
+
+                        <div class="status">{{ match.sport }}</div>
+
+                    </a>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-track">
+        {% for match in matches %}
+        <span class="ticker-item">
+            {{ match.sport }} • {{ match.home }} {{ match.score if match.score else "-" }} {{ match.away }}
+        </span>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+// SEARCH
+const searchInput = document.querySelector(".search-box input");
+
+searchInput.addEventListener("keyup", function() {
+    const value = this.value.toLowerCase();
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(value) ? "block" : "none";
+    });
+});
+
+// CAROUSEL
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 3000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Matches</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+<section class="content">
+
+    <h2>Live Matches</h2>
+
+    {% if not matches %}
+    <div class="no-matches">
+        No live matches right now ⚽
+    </div>
+    {% endif %}
+
+    <div class="cards">
+        {% for match in matches %}
+        <div class="card">
+            <h3>{{ match.home }} vs {{ match.away }}</h3>
+            <p class="live">{{ match.score }}</p>
+            <small>{{ match.league }}</small>
+        </div>
+        {% endfor %}
+    </div>
+
+</section>
+
+</body>
+</html>

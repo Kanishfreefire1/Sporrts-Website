@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Standings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<section class="content">
+
+    <h2>Premier League Standings</h2>
+
+    <table class="standings-table">
+
+        <tr>
+            <th>#</th>
+            <th>Team</th>
+            <th>Played</th>
+            <th>Points</th>
+        </tr>
+
+        {% for team in teams %}
+        <tr>
+            <td>{{ team.position }}</td>
+            <td>{{ team.name }}</td>
+            <td>{{ team.played }}</td>
+            <td>{{ team.points }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</section>
+
+</body>
+</html>

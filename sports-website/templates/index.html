@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sports Live</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+ <aside class="sidebar">
+
+<h2 class="logo">SPORTS</h2>
+
+<ul class="sidebar-menu">
+
+<li class="menu-item">⚽ Football
+<ul class="submenu">
+<li><a href="/league/premier-league">Premier League</a></li>
+<li><a href="/league/laliga">La Liga</a></li>
+<li><a href="/league/seriea">Serie A</a></li>
+<li><a href="/league/bundesliga">Bundesliga</a></li>
+<li><a href="/league/ligue1">Ligue 1</a></li>
+<li><a href="/league/champions">Champions League</a></li>
+</ul>
+</li>
+
+<li class="menu-item">🏏 Cricket
+<ul class="submenu">
+<li><a href="/league/ipl">IPL</a></li>
+<li><a href="/league/bbl">BBL</a></li>
+<li><a href="/league/psl">PSL</a></li>
+<li><a href="/league/odi">ODI</a></li>
+<li><a href="/league/test">Test Series</a></li>
+</ul>
+</li>
+
+<li class="menu-item">🏀 Basketball
+<ul class="submenu">
+<li><a href="/league/nba">NBA</a></li>
+<li><a href="/league/euroleague">EuroLeague</a></li>
+<li><a href="/league/wnba">WNBA</a></li>
+</ul>
+</li>
+
+<li class="menu-item">🏈 American Football
+<ul class="submenu">
+<li><a href="#">NFL</a></li>
+<li><a href="#">College Football</a></li>
+</ul>
+</li>
+
+<li class="menu-item">🎾 Tennis
+<ul class="submenu">
+<li><a href="#">ATP</a></li>
+<li><a href="#">WTA</a></li>
+<li><a href="#">Grand Slams</a></li>
+</ul>
+</li>
+
+<li class="menu-item">🏎️ Motorsports
+<ul class="submenu">
+<li><a href="#">Formula 1</a></li>
+<li><a href="#">MotoGP</a></li>
+<li><a href="#">IndyCar</a></li>
+</ul>
+</li>
+
+</ul>
+
+</aside>
+  
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <nav>
+                <a href="/">Home</a>
+                <a href="/fixtures">Fixtures</a>
+                <a href="/scores">Scores</a>
+                <a href="/teams">Teams</a>
+                <a href="/news">News</a>
+                <a href="/standings">Standings</a>
+                <a href="/live-data">Live</a>
+            </nav>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search matches...">
+                <span class="search-icon">🔍</span>
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-overlay">
+                <h1>Live Sports Center</h1>
+                <p>Real-time scores and matches</p>
+            </div>
+        </section>
+
+        <!-- CAROUSEL -->
+        <section class="featured">
+            <div class="carousel">
+                <div class="slide active">🔥 Champions League Night</div>
+                <div class="slide">⚽ Derby Weekend</div>
+                <div class="slide">🏆 Title Race Heating Up</div>
+            </div>
+        </section>
+
+        <!-- CONTENT -->
+        <section class="content">
+
+            <h2>Live Matches</h2>
+            <div class="tabs">
+
+<button class="tab active" data-filter="all">All</button>
+<button class="tab" data-filter="Soccer">Football</button>
+<button class="tab" data-filter="Cricket">Cricket</button>
+<button class="tab" data-filter="Basketball">Basketball</button>
+
+</div>
+
+            {% if not matches %}
+            <div class="no-matches">No matches available ⚽</div>
+            {% endif %}
+<div class="cards">
+
+    {% for match in matches %}
+    <div class="card">
+
+        <a href="/match/{{ match.home|replace(' ', '-') }}/{{ match.away|replace(' ', '-') }}">
+
+            <div class="match-row">
+
+                <div class="team">
+                    <div class="team-logo"></div>
+                    <span>{{ match.home }}</span>
+                </div>
+
+                <div class="score">
+                    {{ match.score }}
+                    <div class="live-dot"></div>
+                </div>
+
+                <div class="team">
+                    <div class="team-logo"></div>
+                    <span>{{ match.away }}</span>
+                </div>
+
+            </div>
+
+            <div class="match-meta">
+                <span class="league-tag">{{ match.league }}</span>
+                <span class="sport-tag">{{ match.sport }}</span>
+            </div>
+
+        </a>
+
+    </div>
+    {% endfor %}
+
+</div>          
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-track">
+        {% for match in matches %}
+        <span class="ticker-item">
+            {{ match.sport }} • {{ match.home }} {{ match.score if match.score else "-" }} {{ match.away }}
+        </span>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+// SEARCH
+const searchInput = document.querySelector(".search-box input");
+
+searchInput.addEventListener("keyup", function() {
+    const value = this.value.toLowerCase();
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(value) ? "block" : "none";
+    });
+});
+
+// CAROUSEL
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 3000);
+</script>
+
+</div>
+<nav class="bottom-nav">
+
+    <a href="/" class="nav-item active">🏠<span>Home</span></a>
+    <a href="/fixtures" class="nav-item">📅<span>Fixtures</span></a>
+    <a href="/scores" class="nav-item">📊<span>Scores</span></a>
+    <a href="/teams" class="nav-item">👥<span>Teams</span></a>
+    <a href="/news" class="nav-item">📰<span>News</span></a>
+
+</nav>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+<script>
+const menuBtn = document.getElementById("toggleSidebar");
+const sidebar = document.querySelector(".sidebar");
+
+if(menuBtn){
+menuBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+});
+}
+</script>
+
+</body>
+<div class="app-container"></div>
+</html>
+<script>
+const tabs = document.querySelectorAll(".tab");
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+
+        document.querySelector(".tab.active").classList.remove("active");
+        tab.classList.add("active");
+
+        const filter = tab.dataset.filter;
+
+        document.querySelectorAll(".card").forEach(card => {
+
+            if(filter === "all" || card.innerText.includes(filter)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+    });
+});
+</script>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ league }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="/">⬅ Back</a>
+</header>
+
+<section class="content">
+
+    <h2>{{ league.replace("-", " ").title() }} Matches</h2>
+
+    <div class="cards">
+
+        {% for match in matches %}
+        <div class="card">
+            <h3>{{ match.match }}</h3>
+            <p>{{ match.time }}</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+</html>
